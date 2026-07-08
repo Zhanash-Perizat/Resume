@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жанаш Перизат — Резюме / Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12161D;
+    --paper:#FAF9F6;
+    --teal:#2C6E82;
+    --teal-deep:#1D4E5C;
+    --teal-soft:#E5EEF0;
+    --gold:#B8935B;
+    --gray:#66707B;
+    --border:#E3E1DB;
+    --sidebar-bg:#12161D;
+    --sidebar-text:#E8E9EA;
+    --sidebar-muted:#8B94A0;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:#D7DBDC;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:980px;
+    margin:32px auto;
+    background:var(--paper);
+    display:grid;
+    grid-template-columns:302px 1fr;
+    box-shadow:0 24px 60px rgba(18,22,29,0.22);
+    min-height:1100px;
+    position:relative;
+  }
+
+  /* ---------- LANGUAGE SWITCH ---------- */
+  .lang-switch{
+    position:absolute;
+    top:24px;
+    right:32px;
+    display:flex;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:20px;
+    padding:3px;
+    z-index:10;
+  }
+  .lang-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.03em;
+    background:transparent;
+    border:none;
+    color:var(--sidebar-muted);
+    padding:6px 14px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease;
+  }
+  .lang-btn.active{
+    background:var(--teal);
+    color:#fff;
+  }
+  .lang-btn:not(.active):hover{color:#fff;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    background:var(--sidebar-bg);
+    color:var(--sidebar-text);
+    padding:44px 30px 40px;
+    position:relative;
+  }
+
+  .monogram{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:64px;
+    line-height:0.82;
+    color:transparent;
+    -webkit-text-stroke:1.1px rgba(127,184,199,0.55);
+    letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+
+  .mono-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    color:#7FB8C7;
+    display:block;
+    margin-bottom:10px;
+    text-transform:lowercase;
+  }
+
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:27px;
+    line-height:1.18;
+    letter-spacing:-0.01em;
+    color:#fff;
+  }
+
+  .role{
+    font-size:13px;
+    color:var(--sidebar-muted);
+    margin-top:9px;
+    line-height:1.5;
+  }
+
+  .sidebar-block{
+    margin-top:32px;
+    padding-top:26px;
+    border-top:1px solid rgba(232,233,234,0.13);
+  }
+  .sidebar-block:first-of-type{border-top:none; padding-top:0; margin-top:30px;}
+
+  .contact-list{list-style:none;}
+  .contact-list li{
+    font-size:12.5px;
+    color:var(--sidebar-text);
+    margin-bottom:10px;
+  }
+  .contact-list li span.label{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:9px;
+    color:var(--sidebar-muted);
+    text-transform:lowercase;
+    margin-bottom:2px;
+    letter-spacing:0.03em;
+  }
+
+  .skill-group{margin-bottom:17px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-group h4{
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--sidebar-muted);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    color:#D7E9EC;
+    background:rgba(127,184,199,0.11);
+    border:1px solid rgba(127,184,199,0.26);
+    padding:3.5px 7px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+
+  .lang-row{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:8px; color:var(--sidebar-text);}
+  .lang-row b{font-weight:600; color:#fff;}
+  .lang-row span{color:var(--sidebar-muted); font-family:'JetBrains Mono',monospace; font-size:10px;}
+
+  .cert-list{list-style:none; font-size:12px;}
+  .cert-list li{
+    padding:8px 0;
+    border-bottom:1px dashed rgba(232,233,234,0.13);
+    color:var(--sidebar-text);
+    line-height:1.45;
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list li em{
+    display:block;
+    font-style:normal;
+    font-family:'JetBrains Mono', monospace;
+    font-size:9.5px;
+    color:var(--sidebar-muted);
+    margin-top:2px;
+  }
+
+  /* ---------- MAIN ---------- */
+  .main{padding:46px 46px 54px;}
+
+  .main .mono-tag{color:var(--teal);}
+
+  .section{margin-bottom:38px;}
+  .section:last-child{margin-bottom:0;}
+
+  .summary{
+    font-size:14.5px;
+    color:#2A313B;
+    line-height:1.72;
+    max-width:58ch;
+  }
+
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+    margin-bottom:22px;
+    letter-spacing:-0.005em;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h2.section-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--border);
+    transform:translateY(-4px);
+  }
+
+  /* Timeline */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:5px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--border);
+  }
+
+  .entry{position:relative; margin-bottom:28px;}
+  .entry:last-child{margin-bottom:0;}
+  .entry::before{
+    content:'';
+    position:absolute;
+    left:-26px;
+    top:5px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--teal);
+  }
+
+  .entry-period{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--gold);
+    letter-spacing:0.02em;
+    margin-bottom:4px;
+  }
+
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:6px;
+  }
+
+  .entry-title{font-size:15px; font-weight:600; color:var(--ink);}
+  .entry-org{color:var(--teal); font-weight:500;}
+
+  .entry ul{list-style:none; margin-top:8px;}
+  .entry ul li{
+    font-size:13.5px;
+    color:#3B4249;
+    padding-left:14px;
+    position:relative;
+    margin-bottom:6px;
+    line-height:1.55;
+  }
+  .entry ul li::before{
+    content:"–";
+    position:absolute;
+    left:0;
+    color:var(--gray);
+  }
+
+  .proj-grid{display:flex; flex-direction:column; gap:22px;}
+  .proj{
+    border-left:2px solid var(--teal-soft);
+    padding-left:16px;
+  }
+  .proj-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:5px;
+  }
+  .proj h3{font-size:14.5px; font-weight:600; color:var(--ink);}
+  .proj-stack{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    color:var(--teal-deep);
+    white-space:nowrap;
+  }
+  .proj p{
+    font-size:13.5px;
+    color:#3B4249;
+    line-height:1.62;
+  }
+
+  .edu-block{margin-bottom:18px;}
+  .edu-block h3{font-size:15px; font-weight:600; color:var(--ink); margin-bottom:3px;}
+  .edu-block .degree{color:var(--teal); font-size:13.5px; font-weight:500; margin-bottom:5px;}
+  .edu-meta{
+    display:flex;
+    gap:16px;
+    margin-bottom:6px;
+  }
+  .edu-meta span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--gray);
+  }
+  .edu-meta span b{color:var(--ink); font-weight:600;}
+  .edu-block .thesis{font-size:13px; color:#3B4249; line-height:1.55;}
+
+  footer.note{
+    margin-top:44px;
+    padding-top:18px;
+    border-top:1px solid var(--border);
+    font-size:10.5px;
+    color:var(--gray);
+    font-family:'JetBrains Mono', monospace;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width:760px){
+    .page{grid-template-columns:1fr; margin:0;}
+    .sidebar{padding:56px 24px 36px;}
+    .main{padding:36px 24px;}
+    .lang-switch{top:16px; right:16px;}
+  }
+
+  @media print{
+    body{background:#fff; margin:0;}
+    .page{
+      box-shadow:none;
+      margin:0;
+      grid-template-columns:270px 1fr;
+      max-width:100%;
+    }
+    .lang-switch{display:none;}
+    .sidebar{
+      background:var(--paper) !important;
+      color:var(--ink) !important;
+      border-right:1px solid var(--border);
+    }
+    .sidebar .name{color:var(--ink);}
+    .monogram{-webkit-text-stroke:1.1px rgba(44,110,130,0.55);}
+    .mono-tag{color:var(--teal) !important;}
+    .sidebar-block{border-top:1px solid var(--border);}
+    .contact-list li, .lang-row, .cert-list li{color:var(--ink) !important;}
+    .contact-list li span.label, .lang-row span, .cert-list li em{color:var(--gray) !important;}
+    .tag{background:var(--teal-soft) !important; color:var(--ink) !important; border-color:var(--border) !important;}
+    .role{color:var(--gray) !important;}
+    .cert-list li{border-bottom:1px dashed var(--border);}
+    @page{margin:12mm;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="monogram" data-i18n="monogram">ЖП</div>
+    <span class="mono-tag">profile.contact</span>
+    <div class="name" data-i18n="name">Жанаш<br>Перизат</div>
+    <div class="role">C# &amp; .NET Developer · Business Analyst</div>
+
+    <div class="sidebar-block">
+      <ul class="contact-list">
+        <li><span class="label">phone</span>+7 (778) 613-40-07</li>
+        <li><span class="label">email</span>zhanash.perizat03@gmail.com</li>
+        <li><span class="label">location</span><span data-i18n="location">Атырау, Казахстан</span></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-block">
+      <span class="mono-tag">skills.stack</span>
+      <div class="skill-group">
+        <h4>Development</h4>
+        <div class="tag-row">
+          <span class="tag">C#</span><span class="tag">.NET / .NET 6</span><span class="tag">ASP.NET MVC/Core</span>
+          <span class="tag">Entity Framework</span><span class="tag">OOP</span><span class="tag">async/await</span>
+          <span class="tag">SQL Server</span><span class="tag">SSMS</span><span class="tag">HTML</span>
+          <span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span>
+          <span class="tag">Git</span><span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Design</h4>
+        <div class="tag-row">
+          <span class="tag">Figma</span><span class="tag">Photoshop</span><span class="tag">Canva</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools</h4>
+        <div class="tag-row">
+          <span class="tag">Visual Studio</span><span class="tag">AI / LLM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <span class="mono-tag">languages.spoken</span>
+      <div class="lang-row"><b data-i18n="kazakh_name">Казахский</b><span data-i18n="kazakh_level">родной</span></div>
+      <div class="lang-row"><b data-i18n="russian_name">Русский</b><span data-i18n="russian_level">свободно</span></div>
+      <div class="lang-row"><b data-i18n="english_name">Английский</b><span data-i18n="english_level">Intermediate</span></div>
+    </div>
+
+    <div class="sidebar-block">
+      <span class="mono-tag">certificates</span>
+      <ul class="cert-list">
+        <li>C# .NET<em>A-Pro Academy · 2022–2023</em></li>
+        <li><span data-i18n="cert2_title">Фронтенд-разработка (4 мес.)</span><em>A-Pro Academy · 2023</em></li>
+        <li><span data-i18n="cert3_title">Generation Python — курс для начинающих</span><em>2021</em></li>
+        <li><span data-i18n="cert4_title">Основы графического дизайна</span><em>Janasha: Shektelme · 2024</em></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <section class="section">
+      <span class="mono-tag">profile.summary</span>
+      <p class="summary" data-i18n="summary">
+        C# &amp; .NET-разработчик с образованием в области бизнес-аналитики и управления IT-проектами.
+        <strong>Разрабатываю веб-приложения на ASP.NET MVC/Core</strong> с использованием Entity Framework
+        и SQL Server, применяю принципы ООП и асинхронные операции для повышения производительности.
+        Параллельно преподаю программирование — умею объяснять сложные технические темы простым языком.
+        Стремлюсь к экспертному уровню и работе, которая приносит реальную пользу, а не только к
+        формальному карьерному росту.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="section_experience">Опыт работы</h2>
+      <div class="timeline">
+
+        <div class="entry">
+          <div class="entry-period" data-i18n="entry1_period">сентябрь 2023 — наст. время</div>
+          <div class="entry-head">
+            <span class="entry-title"><span data-i18n="entry1_title">Web-разработчик</span> <span class="entry-org" data-i18n="entry1_org">— A-Pro Studio, Атырау</span></span>
+          </div>
+          <ul>
+            <li data-i18n="entry1_li1">Разрабатываю веб-приложения на C# и ASP.NET MVC, применяя принципы ООП для модульной структуры кода.</li>
+            <li data-i18n="entry1_li2">Использую Entity Framework для работы с SQL Server, администрирую базу данных через SSMS.</li>
+            <li data-i18n="entry1_li3">Создаю пользовательские интерфейсы на HTML и CSS, работаю в Visual Studio.</li>
+            <li data-i18n="entry1_li4">Разработала интерактивные тесты с системой автоматической оценки результатов.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-period">2024 — 2025</div>
+          <div class="entry-head">
+            <span class="entry-title"><span data-i18n="entry2_title">Менеджер по продажам</span> <span class="entry-org">— SMARTER</span></span>
+          </div>
+          <ul>
+            <li data-i18n="entry2_li1">Принимала входящие звонки клиентов и оформляла заявки по скриптам.</li>
+            <li data-i18n="entry2_li2">Работала с системой учёта данных, передавала заявки в профильные отделы.</li>
+            <li data-i18n="entry2_li3">Получила практическое понимание клиентского сервиса и организации рабочего процесса.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-period" data-i18n="entry3_period">июнь 2025 — наст. время</div>
+          <div class="entry-head">
+            <span class="entry-title"><span data-i18n="entry3_title">Преподаватель программирования</span> <span class="entry-org" data-i18n="entry3_org">— школа «Алгоритмика»</span></span>
+          </div>
+          <ul>
+            <li data-i18n="entry3_li1">Преподаю основы логики и программирования детям, используя Scratch, HTML, CSS и Python.</li>
+            <li data-i18n="entry3_li2">Адаптирую объяснения под уровень учеников, делая занятия понятными и увлекательными.</li>
+            <li data-i18n="entry3_li3">Развиваю навыки педагогики и работы с разными возрастными группами.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="section_projects">Проекты</h2>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-head">
+            <h3 data-i18n="proj1_title">Sport Perfection — тестирование физических нормативов</h3>
+            <span class="proj-stack">C# · ASP.NET Core · EF Core · MVC</span>
+          </div>
+          <p data-i18n="proj1_desc">
+            Веб-приложение для тестирования и оценки физических упражнений. Структура кода построена на
+            принципах ООП, асинхронные операции оптимизируют работу с базой данных. Формулы расчёта результатов
+            хранятся в БД и вычисляются динамически, поддерживая переменные и пользовательские параметры.
+          </p>
+        </div>
+        <div class="proj">
+          <div class="proj-head">
+            <h3 data-i18n="proj2_title">Shop-Now — редизайн интернет-магазина</h3>
+            <span class="proj-stack">Figma · Bootstrap · HTML · CSS</span>
+          </div>
+          <p data-i18n="proj2_desc">
+            Редизайн интерфейса готового прототипа (React, Redux, React Router): улучшила визуальное восприятие
+            и структуру страниц в Figma, полностью переверстала фронтенд на Bootstrap, HTML и CSS, внесла
+            небольшие серверные доработки для лучшей интеграции.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="section_education">Образование</h2>
+      <div class="edu-block">
+        <h3 data-i18n="edu_org">Атырауский университет имени Х. Досмухамедова, Атырау</h3>
+        <div class="degree" data-i18n="edu_degree">Bachelor of Science — Business Analytics and IT Project Management, июнь 2024</div>
+        <div class="edu-meta">
+          <span>GPA <b>3.6 / 4.0</b></span>
+          <span><b>244</b> <span data-i18n="edu_credits_label">кредита освоено</span></span>
+        </div>
+        <p class="thesis" data-i18n="edu_thesis">Дипломная работа: система учёта и отчётности для преподавателей кафедры физической культуры и начальной военной подготовки.</p>
+      </div>
+    </section>
+
+    <footer class="note">
+      <span data-i18n="footer_resume">résumé · Жанаш Перизат</span>
+      <span data-i18n="footer_updated">обновлено — июль 2026</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const T = {
+    monogram: {ru:'ЖП', en:'PZ'},
+    name: {ru:'Жанаш<br>Перизат', en:'Perizat<br>Zhanash'},
+    location: {ru:'Атырау, Казахстан', en:'Atyrau, Kazakhstan'},
+    kazakh_name: {ru:'Казахский', en:'Kazakh'},
+    kazakh_level: {ru:'родной', en:'native'},
+    russian_name: {ru:'Русский', en:'Russian'},
+    russian_level: {ru:'свободно', en:'fluent'},
+    english_name: {ru:'Английский', en:'English'},
+    english_level: {ru:'Intermediate', en:'Intermediate'},
+    cert2_title: {ru:'Фронтенд-разработка (4 мес.)', en:'Front-end development (4 mo.)'},
+    cert3_title: {ru:'Generation Python — курс для начинающих', en:'Generation Python — beginner course'},
+    cert4_title: {ru:'Основы графического дизайна', en:'Graphic design fundamentals'},
+    summary: {
+      ru:'C# &amp; .NET-разработчик с образованием в области бизнес-аналитики и управления IT-проектами. <strong>Разрабатываю веб-приложения на ASP.NET MVC/Core</strong> с использованием Entity Framework и SQL Server, применяю принципы ООП и асинхронные операции для повышения производительности. Параллельно преподаю программирование — умею объяснять сложные технические темы простым языком. Стремлюсь к экспертному уровню и работе, которая приносит реальную пользу, а не только к формальному карьерному росту.',
+      en:'C# &amp; .NET developer with a background in business analytics and IT project management. <strong>I build web applications on ASP.NET MVC/Core</strong> using Entity Framework and SQL Server, applying OOP principles and asynchronous operations to improve performance. I also teach programming — translating complex technical topics into plain language. I aim for an expert level and for work that creates real value, rather than titles or income alone.'
+    },
+    section_experience: {ru:'Опыт работы', en:'Experience'},
+    entry1_period: {ru:'сентябрь 2023 — наст. время', en:'September 2023 — Present'},
+    entry1_title: {ru:'Web-разработчик', en:'Web Developer'},
+    entry1_org: {ru:'— A-Pro Studio, Атырау', en:'— A-Pro Studio, Atyrau'},
+    entry1_li1: {ru:'Разрабатываю веб-приложения на C# и ASP.NET MVC, применяя принципы ООП для модульной структуры кода.', en:'Build web applications in C# and ASP.NET MVC, applying OOP principles for a modular code structure.'},
+    entry1_li2: {ru:'Использую Entity Framework для работы с SQL Server, администрирую базу данных через SSMS.', en:'Use Entity Framework to work with SQL Server, administering the database through SSMS.'},
+    entry1_li3: {ru:'Создаю пользовательские интерфейсы на HTML и CSS, работаю в Visual Studio.', en:'Create user interfaces with HTML and CSS, working in Visual Studio.'},
+    entry1_li4: {ru:'Разработала интерактивные тесты с системой автоматической оценки результатов.', en:'Developed interactive tests with an automated results-evaluation system.'},
+    entry2_title: {ru:'Менеджер по продажам', en:'Sales Manager'},
+    entry2_li1: {ru:'Принимала входящие звонки клиентов и оформляла заявки по скриптам.', en:'Handled incoming client calls and processed requests using scripts.'},
+    entry2_li2: {ru:'Работала с системой учёта данных, передавала заявки в профильные отделы.', en:'Worked with a data-management system, routing requests to the relevant departments.'},
+    entry2_li3: {ru:'Получила практическое понимание клиентского сервиса и организации рабочего процесса.', en:'Gained hands-on understanding of customer service and workflow organization.'},
+    entry3_period: {ru:'июнь 2025 — наст. время', en:'June 2025 — Present'},
+    entry3_title: {ru:'Преподаватель программирования', en:'Programming Instructor'},
+    entry3_org: {ru:'— школа «Алгоритмика»', en:'— Algoritmika school'},
+    entry3_li1: {ru:'Преподаю основы логики и программирования детям, используя Scratch, HTML, CSS и Python.', en:'Teach the fundamentals of logic and programming to children using Scratch, HTML, CSS and Python.'},
+    entry3_li2: {ru:'Адаптирую объяснения под уровень учеников, делая занятия понятными и увлекательными.', en:"Adapt explanations to each student's level, keeping lessons clear and engaging."},
+    entry3_li3: {ru:'Развиваю навыки педагогики и работы с разными возрастными группами.', en:'Building pedagogical skills and experience working with different age groups.'},
+    section_projects: {ru:'Проекты', en:'Projects'},
+    proj1_title: {ru:'Sport Perfection — тестирование физических нормативов', en:'Sport Perfection — Physical Fitness Testing'},
+    proj1_desc: {
+      ru:'Веб-приложение для тестирования и оценки физических упражнений. Структура кода построена на принципах ООП, асинхронные операции оптимизируют работу с базой данных. Формулы расчёта результатов хранятся в БД и вычисляются динамически, поддерживая переменные и пользовательские параметры.',
+      en:'A web application for testing and evaluating physical exercises. The codebase follows OOP principles, and asynchronous operations optimize database interaction. Result-calculation formulas are stored in the database and computed dynamically, supporting variables and custom parameters.'
+    },
+    proj2_title: {ru:'Shop-Now — редизайн интернет-магазина', en:'Shop-Now — Online Store Redesign'},
+    proj2_desc: {
+      ru:'Редизайн интерфейса готового прототипа (React, Redux, React Router): улучшила визуальное восприятие и структуру страниц в Figma, полностью переверстала фронтенд на Bootstrap, HTML и CSS, внесла небольшие серверные доработки для лучшей интеграции.',
+      en:'Redesigned the interface of an existing prototype (React, Redux, React Router): improved visual perception and page structure in Figma, fully rebuilt the front end with Bootstrap, HTML and CSS, and made minor backend adjustments for better integration.'
+    },
+    section_education: {ru:'Образование', en:'Education'},
+    edu_org: {ru:'Атырауский университет имени Х. Досмухамедова, Атырау', en:'Atyrau University named after Kh. Dosmukhamedov, Atyrau'},
+    edu_degree: {ru:'Bachelor of Science — Business Analytics and IT Project Management, июнь 2024', en:'Bachelor of Science — Business Analytics and IT Project Management, June 2024'},
+    edu_credits_label: {ru:'кредита освоено', en:'credits completed'},
+    edu_thesis: {ru:'Дипломная работа: система учёта и отчётности для преподавателей кафедры физической культуры и начальной военной подготовки.', en:'Thesis: an accounting and reporting system for instructors of the Department of Physical Education and Initial Military Training.'},
+    footer_resume: {ru:'résumé · Жанаш Перизат', en:'résumé · Perizat Zhanash'},
+    footer_updated: {ru:'обновлено — июль 2026', en:'updated — July 2026'}
+  };
+
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(T[key] && T[key][lang] !== undefined){
+        el.innerHTML = T[key][lang];
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    document.title = lang === 'ru' ? 'Жанаш Перизат — Резюме' : 'Perizat Zhanash — Resume';
+  }
+
+  setLang('ru');
+</script>
+
+</body>
+</html>
